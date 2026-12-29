@@ -98,7 +98,7 @@ trainer = Trainer(
         save_strategy="epoch",             # Сохранять чекпоинт в конце каждой эпохи
         load_best_model_at_end=True,       # Автоматически откатиться к эпохе с лучшим eval_loss
         metric_for_best_model="eval_loss", # По какому показателю выбирать лучшую модель
-        greater_is_better=false,
+        greater_is_better=False,
         use_cpu=True,
     ),
     train_dataset=tokenized_dataset,
