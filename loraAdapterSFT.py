@@ -36,7 +36,7 @@ lora_config = LoraConfig(
     task_type="CAUSAL_LM",
     r=16,
     lora_alpha=32,
-    target_modules=["c_attn"],
+    target_modules=["c_attn", "c_proj", "c_fc"],
     lora_dropout=0.05,
 )
 model = get_peft_model(base_model, lora_config)
@@ -92,7 +92,7 @@ trainer = SFTTrainer(
     model=model,
     args=TrainingArguments(
         output_dir="./results_lora_sft",
-        num_train_epochs=4,
+        num_train_epochs=6,
         per_device_train_batch_size=2,
         gradient_accumulation_steps=2,
         per_device_eval_batch_size=2,
